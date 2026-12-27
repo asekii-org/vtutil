@@ -3,11 +3,11 @@
 A hyperlink makes the text written while it is on clickable. The calls are
 methods of `Terminal`.
 
-| Sequence | Form                          | Call                          |
-|----------|-------------------------------|-------------------------------|
-| OSC 8    | `OSC 8 ; id=ID ; URI ST`      | `link=` with a `Link`, `link(uri, id) { }` |
-| OSC 8    | `OSC 8 ; ; ST` (empty URI)    | `link = nil`                  |
-| OSC 5525 | `OSC 5525 ; i=ID : s=SERIAL ; URL ST` | `View#open_link(url)` of tesserula |
+| Sequence | Form                                  | Call                                       |
+|----------|---------------------------------------|--------------------------------------------|
+| OSC 8    | `OSC 8 ; id=ID ; URI ST`              | `link=` with a `Link`, `link(uri, id) { }` |
+| OSC 8    | `OSC 8 ; ; ST` (empty URI)            | `link = nil`                               |
+| OSC 5525 | `OSC 5525 ; i=ID : s=SERIAL ; URL ST` | `View#open_link(url)` of tesserula         |
 
 ```crystal
 term.link("https://example.org", "docs") { |t| t.write("the docs") }

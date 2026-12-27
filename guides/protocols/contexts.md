@@ -4,10 +4,10 @@ A context tells where a part of the output comes from: another machine, user,
 container or program, as systemd marks it for terminals. The calls are methods
 of `Terminal`.
 
-| Sequence           | Form                                          | Call                               |
-|--------------------|-----------------------------------------------|------------------------------------|
-| OSC 3008 start     | `OSC 3008 ; start=ID ; type=remote ; user=… ST` | `start_context(kind, name:, user:, hostname:, directory:, command_line:)` |
-| OSC 3008 end       | `OSC 3008 ; end=ID ; … ST`                     | `end_context(exit_code)`           |
+| Sequence       | Form                                            | Call                                                                      |
+|----------------|-------------------------------------------------|---------------------------------------------------------------------------|
+| OSC 3008 start | `OSC 3008 ; start=ID ; type=remote ; user=… ST` | `start_context(kind, name:, user:, hostname:, directory:, command_line:)` |
+| OSC 3008 end   | `OSC 3008 ; end=ID ; … ST`                      | `end_context(exit_code)`                                                  |
 
 ```crystal
 term.start_context(:remote, user: "root", hostname: "example.org")

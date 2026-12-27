@@ -3,11 +3,11 @@
 Programs report whether they work, wait for the user or are done, with a
 progress. The calls are methods of `Terminal`.
 
-| Sequence             | Form                                                  | Call                          |
-|----------------------|-------------------------------------------------------|-------------------------------|
-| OSC 7501             | `OSC 7501 ; state=working:id=build:progress=40:title=BASE64 ST` | `report_status(state, id:, kind:, progress:, app:, title:, message:)` |
-| OSC 7501 `clear`     | `OSC 7501 ; state=clear:id=build ST`                  | `clear_status(id)`            |
-| OSC 9 ; 4 (ConEmu)   | `OSC 9 ; 4 ; STATE ; PROGRESS ST`                     | `report_status` for id `""`   |
+| Sequence           | Form                                                            | Call                                                                  |
+|--------------------|-----------------------------------------------------------------|-----------------------------------------------------------------------|
+| OSC 7501           | `OSC 7501 ; state=working:id=build:progress=40:title=BASE64 ST` | `report_status(state, id:, kind:, progress:, app:, title:, message:)` |
+| OSC 7501 `clear`   | `OSC 7501 ; state=clear:id=build ST`                            | `clear_status(id)`                                                    |
+| OSC 9 ; 4 (ConEmu) | `OSC 9 ; 4 ; STATE ; PROGRESS ST`                               | `report_status` for id `""`                                           |
 
 ```crystal
 term.report_status(:working, progress: 40, title: "Compiling")

@@ -3,12 +3,12 @@
 Full-screen programs draw on a second screen. It has no history, and the main
 screen comes back as it was. The calls are methods of `Terminal`.
 
-| Sequence     | Form                          | Call                                          |
-|--------------|-------------------------------|-----------------------------------------------|
-| mode 1049    | `CSI ? 1049 h`, `CSI ? 1049 l` | `alternate_screen = true`, `alternate_screen = false` |
-| mode 1047    | `CSI ? 1047 h`, `CSI ? 1047 l` | `switch_screen(on, clear: !on)`               |
-| mode 47      | `CSI ? 47 h`, `CSI ? 47 l`     | `switch_screen(on)`                           |
-| mode 1048    | `CSI ? 1048 h`, `CSI ? 1048 l` | `save_cursor`, `restore_cursor`              |
+| Sequence  | Form                           | Call                                                  |
+|-----------|--------------------------------|-------------------------------------------------------|
+| mode 1049 | `CSI ? 1049 h`, `CSI ? 1049 l` | `alternate_screen = true`, `alternate_screen = false` |
+| mode 1047 | `CSI ? 1047 h`, `CSI ? 1047 l` | `switch_screen(on, clear: !on)`                       |
+| mode 47   | `CSI ? 47 h`, `CSI ? 47 l`     | `switch_screen(on)`                                   |
+| mode 1048 | `CSI ? 1048 h`, `CSI ? 1048 l` | `save_cursor`, `restore_cursor`                       |
 
 ```crystal
 term.alternate_screen = true # blank, cursor saved

@@ -3,15 +3,15 @@
 A terminal can have up to six pages of text, and a status line under the
 screen. The calls are methods of `Terminal`.
 
-| Sequence | Form          | Call                                          |
-|----------|---------------|-----------------------------------------------|
-| NP       | `CSI Ps U`    | `go_to_page(page + n, home: true)`            |
-| PP       | `CSI Ps V`    | `go_to_page(page - n, home: true)`            |
-| PPA      | `CSI Ps SP P` | `go_to_page(n - 1)`                           |
-| PPR      | `CSI Ps SP Q` | `go_to_page(page + n)`                        |
-| PPB      | `CSI Ps SP R` | `go_to_page(page - n)`                        |
-| DECPCCM  | `CSI ? 64 h`  | `set_mode(:page_coupling, true)`              |
-| DECSSDT  | `CSI Ps $ ~`  | `status_line = :none`, `:indicator`, `:writable` |
+| Sequence | Form          | Call                                                 |
+|----------|---------------|------------------------------------------------------|
+| NP       | `CSI Ps U`    | `go_to_page(page + n, home: true)`                   |
+| PP       | `CSI Ps V`    | `go_to_page(page - n, home: true)`                   |
+| PPA      | `CSI Ps SP P` | `go_to_page(n - 1)`                                  |
+| PPR      | `CSI Ps SP Q` | `go_to_page(page + n)`                               |
+| PPB      | `CSI Ps SP R` | `go_to_page(page - n)`                               |
+| DECPCCM  | `CSI ? 64 h`  | `set_mode(:page_coupling, true)`                     |
+| DECSSDT  | `CSI Ps $ ~`  | `status_line = :none`, `:indicator`, `:writable`     |
 | DECSASD  | `CSI Ps $ }`  | `on_status_line = true`, `false`; `write_status { }` |
 
 ```crystal

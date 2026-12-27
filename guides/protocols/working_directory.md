@@ -3,12 +3,12 @@
 Shells tell the terminal the directory they are in. The call is a method of
 `Terminal`.
 
-| Sequence               | Form                                        | Call                  |
-|------------------------|---------------------------------------------|-----------------------|
-| OSC 7                  | `OSC 7 ; file://HOST/PATH ST`, or `kitty-shell-cwd://HOST/PATH` | `working_directory=` |
-| OSC 9 ; 9 (ConEmu)     | `OSC 9 ; 9 ; PATH ST`                        | `working_directory=`  |
-| OSC 633 P (VS Code)    | `OSC 633 ; P ; Cwd=PATH ST`                  | `working_directory=`  |
-| OSC 1337 CurrentDir    | `OSC 1337 ; CurrentDir=PATH ST`              | `working_directory=`  |
+| Sequence            | Form                                                            | Call                 |
+|---------------------|-----------------------------------------------------------------|----------------------|
+| OSC 7               | `OSC 7 ; file://HOST/PATH ST`, or `kitty-shell-cwd://HOST/PATH` | `working_directory=` |
+| OSC 9 ; 9 (ConEmu)  | `OSC 9 ; 9 ; PATH ST`                                           | `working_directory=` |
+| OSC 633 P (VS Code) | `OSC 633 ; P ; Cwd=PATH ST`                                     | `working_directory=` |
+| OSC 1337 CurrentDir | `OSC 1337 ; CurrentDir=PATH ST`                                 | `working_directory=` |
 
 ```crystal
 term.working_directory = "/home/me/src"            # an absolute path

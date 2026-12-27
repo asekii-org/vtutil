@@ -5,12 +5,12 @@ The glyph protocol lets a program draw characters of its own: vector glyphs
 Every cell that shows such a character draws its glyph. The calls are methods of
 `Terminal`.
 
-| Sequence           | Form                                              | Call                                 |
-|--------------------|---------------------------------------------------|--------------------------------------|
-| register (`r`)     | `APC 25a1 ; r ; cp=100000 ; fmt=vg ; vb=0,0,10,10 ; width=2 ; PAYLOAD ST` | `register_glyph(char, Glyph.parse(payload, vb, fit, align, width))` |
-| clear (`c`)        | `APC 25a1 ; c ; cp=100000 ST`, all without `cp`   | `unregister_glyph`, `clear_glyphs`   |
-| query (`q`)        | `APC 25a1 ; q ; cp=100000 ST`                     | `glyph?`                             |
-| support (`s`)      | `APC 25a1 ; s ST`                                 | (answered by `Emulator`)         |
+| Sequence       | Form                                                                      | Call                                                                |
+|----------------|---------------------------------------------------------------------------|---------------------------------------------------------------------|
+| register (`r`) | `APC 25a1 ; r ; cp=100000 ; fmt=vg ; vb=0,0,10,10 ; width=2 ; PAYLOAD ST` | `register_glyph(char, Glyph.parse(payload, vb, fit, align, width))` |
+| clear (`c`)    | `APC 25a1 ; c ; cp=100000 ST`, all without `cp`                           | `unregister_glyph`, `clear_glyphs`                                  |
+| query (`q`)    | `APC 25a1 ; q ; cp=100000 ST`                                             | `glyph?`                                                            |
+| support (`s`)  | `APC 25a1 ; s ST`                                                         | (answered by `Emulator`)                                            |
 
 ```crystal
 square = VTUtil::Terminal::Glyph.parse("fill=nonzero,fg:M0 0L10 0 10 10z", "0,0,10,10")

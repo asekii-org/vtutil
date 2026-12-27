@@ -5,15 +5,15 @@ columns between the left and right one. These sequences set the margins and
 scroll the region. The calls are methods of `Terminal`; rows and columns count
 from 0.
 
-| Sequence  | Form               | Call                                   |
-|-----------|--------------------|----------------------------------------|
-| SU        | `CSI Pn S`         | `scroll_up(n)`                         |
-| SD        | `CSI Pn T`         | `scroll_down(n)`                       |
-| SD (kitty)| `CSI Pn + T`       | `scroll_down(n, from_history: true)`   |
-| SL        | `CSI Pn SP @`      | `scroll_left(n)`                       |
-| SR        | `CSI Pn SP A`      | `scroll_right(n)`                      |
-| DECSTBM   | `CSI Pt ; Pb r`    | `set_margins(top, bottom)`             |
-| DECSLRM   | `CSI Pl ; Pr s`    | `set_side_margins(left, right)`        |
+| Sequence   | Form            | Call                                 |
+|------------|-----------------|--------------------------------------|
+| SU         | `CSI Pn S`      | `scroll_up(n)`                       |
+| SD         | `CSI Pn T`      | `scroll_down(n)`                     |
+| SD (kitty) | `CSI Pn + T`    | `scroll_down(n, from_history: true)` |
+| SL         | `CSI Pn SP @`   | `scroll_left(n)`                     |
+| SR         | `CSI Pn SP A`   | `scroll_right(n)`                    |
+| DECSTBM    | `CSI Pt ; Pb r` | `set_margins(top, bottom)`           |
+| DECSLRM    | `CSI Pl ; Pr s` | `set_side_margins(left, right)`      |
 
 ```crystal
 term.set_margins(2, 10)       # rows 2 to 10, CSI 3 ; 11 r

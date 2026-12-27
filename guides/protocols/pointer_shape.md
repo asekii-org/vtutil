@@ -3,12 +3,12 @@
 Programs change the shape of the mouse pointer over the terminal. The calls are
 methods of `Terminal`.
 
-| Sequence           | Form                         | Call                       |
-|--------------------|------------------------------|----------------------------|
-| OSC 22 set         | `OSC 22 ; pointer ST`, `OSC 22 ; =pointer ST` | `pointer_shape=` |
-| OSC 22 push        | `OSC 22 ; >pointer,text ST`  | `push_pointer_shape`       |
-| OSC 22 pop         | `OSC 22 ; < ST`              | `pop_pointer_shape`        |
-| OSC 22 query       | `OSC 22 ; ?pointer ST`       | `pointer_shape`, `PointerShape.parse_css?` |
+| Sequence     | Form                                          | Call                                       |
+|--------------|-----------------------------------------------|--------------------------------------------|
+| OSC 22 set   | `OSC 22 ; pointer ST`, `OSC 22 ; =pointer ST` | `pointer_shape=`                           |
+| OSC 22 push  | `OSC 22 ; >pointer,text ST`                   | `push_pointer_shape`                       |
+| OSC 22 pop   | `OSC 22 ; < ST`                               | `pop_pointer_shape`                        |
+| OSC 22 query | `OSC 22 ; ?pointer ST`                        | `pointer_shape`, `PointerShape.parse_css?` |
 
 ```crystal
 term.pointer_shape = :pointer

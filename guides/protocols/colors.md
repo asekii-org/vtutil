@@ -4,20 +4,20 @@ Programs change the colors a terminal shows: the 256 palette colors and the
 extra colors (default foreground and background, cursor, selection, mouse
 pointer and attribute colors). `Terminal#colors` holds them.
 
-| Sequence | Form | Call |
-|----------|------|------|
-| OSC 4 | `OSC 4 ; n ; spec ST` | `colors[n] = spec` |
-| OSC 5 | `OSC 5 ; n ; spec ST` | `colors[Palette::SPECIAL_BOLD + n] = spec` |
-| OSC 10, 11 | `OSC 10 ; spec ST` | `colors.foreground =`, `colors.background =` |
-| OSC 12 | `OSC 12 ; spec ST` | `colors.cursor =` |
-| OSC 13, 14 | `OSC 13 ; spec ST` | `colors.pointer_foreground =`, `colors.pointer_background =` |
-| OSC 17, 19 | `OSC 17 ; spec ST` | `colors.selection_background =`, `colors.selection_foreground =` |
-| OSC 21 | `OSC 21 ; key = spec ; … ST` | `colors[index] =`; `nil` for a bare `key`, `colors.dynamic(index)` for `key=` |
-| OSC 104, 105 | `OSC 104 ; n ST` | `colors[n] = nil`, all without *n* |
-| OSC 110-114, 117, 119 | `OSC 110 ST` | `colors[index] = nil` |
-| XTPUSHCOLORS, OSC 30001 | `CSI Ps # P` | `colors.push`, `colors.push(slot)` |
-| XTPOPCOLORS, OSC 30101 | `CSI Ps # Q` | `colors.pop`, `colors.pop(slot)` |
-| XTREPORTCOLORS | `CSI # R` | `colors.saved_top`, `colors.saved_count` |
+| Sequence                | Form                         | Call                                                                          |
+|-------------------------|------------------------------|-------------------------------------------------------------------------------|
+| OSC 4                   | `OSC 4 ; n ; spec ST`        | `colors[n] = spec`                                                            |
+| OSC 5                   | `OSC 5 ; n ; spec ST`        | `colors[Palette::SPECIAL_BOLD + n] = spec`                                    |
+| OSC 10, 11              | `OSC 10 ; spec ST`           | `colors.foreground =`, `colors.background =`                                  |
+| OSC 12                  | `OSC 12 ; spec ST`           | `colors.cursor =`                                                             |
+| OSC 13, 14              | `OSC 13 ; spec ST`           | `colors.pointer_foreground =`, `colors.pointer_background =`                  |
+| OSC 17, 19              | `OSC 17 ; spec ST`           | `colors.selection_background =`, `colors.selection_foreground =`              |
+| OSC 21                  | `OSC 21 ; key = spec ; … ST` | `colors[index] =`; `nil` for a bare `key`, `colors.dynamic(index)` for `key=` |
+| OSC 104, 105            | `OSC 104 ; n ST`             | `colors[n] = nil`, all without *n*                                            |
+| OSC 110-114, 117, 119   | `OSC 110 ST`                 | `colors[index] = nil`                                                         |
+| XTPUSHCOLORS, OSC 30001 | `CSI Ps # P`                 | `colors.push`, `colors.push(slot)`                                            |
+| XTPOPCOLORS, OSC 30101  | `CSI Ps # Q`                 | `colors.pop`, `colors.pop(slot)`                                              |
+| XTREPORTCOLORS          | `CSI # R`                    | `colors.saved_top`, `colors.saved_count`                                      |
 
 A `spec` with `?` asks for the color, read with `colors[index]`.
 

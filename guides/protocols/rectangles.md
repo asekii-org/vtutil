@@ -5,15 +5,15 @@ cells. The calls are methods of `Terminal` and take a `Terminal::Rect`: *x*,
 *y*, *width* and *height* from 0, where the sequences give top, left, bottom
 and right from 1.
 
-| Sequence | Form                                        | Call                                   |
-|----------|---------------------------------------------|----------------------------------------|
-| DECFRA   | `CSI Pch ; Pt ; Pl ; Pb ; Pr $ x`           | `fill_rect(char, rect)`                |
-| DECERA   | `CSI Pt ; Pl ; Pb ; Pr $ z`                 | `erase_rect(rect)`                     |
-| DECSERA  | `CSI Pt ; Pl ; Pb ; Pr $ {`                 | `erase_rect(rect, selective: true)`    |
-| DECCRA   | `CSI Pts ; Pls ; Pbs ; Prs ; Pps ; Ptd ; Pld ; Ppd $ v` | `copy_rect(rect, x, y, from_page:, to_page:)` |
-| DECCARA  | `CSI Pt ; Pl ; Pb ; Pr ; Ps… $ r`           | `restyle(rect) { … }`, `change_attributes(rect, set:, clear:)` |
-| DECRARA  | `CSI Pt ; Pl ; Pb ; Pr ; Ps… $ t`           | `reverse_attributes(rect, flip)`       |
-| DECSACE  | `CSI Ps * x`                                | `stream_attributes=`                   |
+| Sequence | Form                                                    | Call                                                           |
+|----------|---------------------------------------------------------|----------------------------------------------------------------|
+| DECFRA   | `CSI Pch ; Pt ; Pl ; Pb ; Pr $ x`                       | `fill_rect(char, rect)`                                        |
+| DECERA   | `CSI Pt ; Pl ; Pb ; Pr $ z`                             | `erase_rect(rect)`                                             |
+| DECSERA  | `CSI Pt ; Pl ; Pb ; Pr $ {`                             | `erase_rect(rect, selective: true)`                            |
+| DECCRA   | `CSI Pts ; Pls ; Pbs ; Prs ; Pps ; Ptd ; Pld ; Ppd $ v` | `copy_rect(rect, x, y, from_page:, to_page:)`                  |
+| DECCARA  | `CSI Pt ; Pl ; Pb ; Pr ; Ps… $ r`                       | `restyle(rect) { … }`, `change_attributes(rect, set:, clear:)` |
+| DECRARA  | `CSI Pt ; Pl ; Pb ; Pr ; Ps… $ t`                       | `reverse_attributes(rect, flip)`                               |
+| DECSACE  | `CSI Ps * x`                                            | `stream_attributes=`                                           |
 
 ```crystal
 area = VTUtil::Terminal::Rect.new(2, 1, 10, 3) # columns 2-11, rows 1-3

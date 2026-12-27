@@ -4,12 +4,12 @@ A smooth region scrolls its cells by pixels. The program writes the lines that
 come in at its edges. The calls are methods of `Terminal` and
 `Terminal::SmoothRegion`.
 
-| Sequence           | Form                                                  | Call                                       |
-|--------------------|-------------------------------------------------------|--------------------------------------------|
-| define (`a=d`)     | `OSC 2254 ; a=d:i=1:x=1:y=3:w=0:h=10:o=v:k=1:p=0 ST`  | `smooth_region(x, y, width:, height:, vertical:, capacity:, scrollback:, id:)` |
-| scroll (`a=s`)     | `OSC 2254 ; a=s:i=1:d=8 ST`, or `P=` to a position    | `smooth_region?(id)`, `#scroll_by`, `#scroll_to` |
-| remove (`a=r`)     | `OSC 2254 ; a=r:i=1 ST`, all without `i`              | `SmoothRegion#remove`, `smooth_regions`    |
-| query (`a=q`)      | `OSC 2254 ; a=q:i=1 ST`                               | `#position`, `#offset`, `#kept_before`, `#kept_after` |
+| Sequence       | Form                                                 | Call                                                                           |
+|----------------|------------------------------------------------------|--------------------------------------------------------------------------------|
+| define (`a=d`) | `OSC 2254 ; a=d:i=1:x=1:y=3:w=0:h=10:o=v:k=1:p=0 ST` | `smooth_region(x, y, width:, height:, vertical:, capacity:, scrollback:, id:)` |
+| scroll (`a=s`) | `OSC 2254 ; a=s:i=1:d=8 ST`, or `P=` to a position   | `smooth_region?(id)`, `#scroll_by`, `#scroll_to`                               |
+| remove (`a=r`) | `OSC 2254 ; a=r:i=1 ST`, all without `i`             | `SmoothRegion#remove`, `smooth_regions`                                        |
+| query (`a=q`)  | `OSC 2254 ; a=q:i=1 ST`                              | `#position`, `#offset`, `#kept_before`, `#kept_after`                          |
 
 The sequence counts *x* and *y* from 1; the calls from 0. `w=0` and `h=0` reach
 the screen's edge, as a size left out does.
