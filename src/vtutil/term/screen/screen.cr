@@ -1,4 +1,4 @@
-require "unicode_width"
+require "unicodeutil"
 require "../page/page_list"
 require "../modes"
 require "./charsets"
@@ -40,7 +40,7 @@ module VTUtil
       @right : Int32
       @tabs : Array(Bool)
       @saved : Cursor? = nil
-      @placer : UnicodeWidth::Placer
+      @placer : UnicodeUtil::Cells::Placer
       # The cell the last character went to, for joining a grapheme cluster.
       @last_x = -1
       @last_y = -1
@@ -60,7 +60,7 @@ module VTUtil
         @bottom = rows - 1
         @right = cols - 1
         @tabs = Array(Bool).new(cols) { |i| i > 0 && i % 8 == 0 }
-        @placer = UnicodeWidth::Placer.new(UnicodeWidth::Policy.new(ambiguous: ambiguous))
+        @placer = UnicodeUtil::Cells::Placer.new(UnicodeUtil::Cells::Policy.new(ambiguous: ambiguous))
       end
 
       def cols : Int32
@@ -1053,7 +1053,7 @@ module VTUtil
       # without its place, which each cell of the block gets.
       def print_sized(text : String, m : MultiCell, part : {Int32, Int32, Int32, Int32}? = nil) : Nil
         scale = m.scale.to_i
-        full = (m.width > 0 ? m.width.to_i : UnicodeWidth.of(text, @placer.policy)) * scale
+        full = (m.width > 0 ? m.width.to_i : UnicodeUtil::Cells.of(text, @placer.policy)) * scale
         return if full <= 0
         if part
           px, py, w, h = part
