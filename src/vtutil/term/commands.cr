@@ -159,7 +159,8 @@ module VTUtil
 
     private def output_text(screen : Screen, index : Int32, ref : Ref, mark : CommandMark) : String
       return "" unless stop = output_stop(screen, index, ref, mark)
-      text_between(screen.list, ref, 0, stop[1], stop[2] - 1)
+      # Blanks that wrapped, as zsh writes after a last line without a break.
+      text_between(screen.list, ref, 0, stop[1], stop[2] - 1).rstrip(' ')
     end
 
     # The last row of the output that starts on *ref*: its index, the row and
