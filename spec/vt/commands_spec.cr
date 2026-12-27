@@ -122,6 +122,20 @@ describe "Terminal#commands" do
     end
   end
 
+  it "keeps a prompt on its row when blanks wrapped before it, as zsh writes them" do
+    t = term(20, 12)
+    t.feed(ran("printf x", "partial%" + " " * 19 + "\r \r") + ran("ls", "a\r\n") + "\e]133;A;redraw=0\a$ ")
+    rows = t.terminal.commands.map(&.rows)
+    rows.should eq [0...2, 2...4]
+    outputs(t).should eq ["partial%", "a"]
+    t.terminal.resize(8, 12)
+    outputs(t).should eq ["partial%", "a"]
+    t.terminal.row_text(t.terminal.commands[1].rows.begin).should contain "$"
+    t.terminal.resize(20, 12)
+    outputs(t).should eq ["partial%", "a"]
+    t.terminal.commands.map(&.rows).should eq rows
+  end
+
   # Pages of this width hold four rows.
   it "keeps commands across pages, and drops them with the history" do
     t = term(4096, 3, history: 20)

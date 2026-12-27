@@ -34,7 +34,7 @@ module VTUtil
       ContextStart
 
       SIZE = DoubleWidth | DoubleTop | DoubleBottom
-      # The marks of the line starting on the row, which a reflow keeps.
+      # The marks of what starts on the row, which a reflow keeps with its text.
       MARKS = Prompt | Output | Failed | SecondaryPrompt | Mark | ContextStart
 
       # The marks among these flags as a cell tells them.

@@ -282,17 +282,23 @@ module VTUtil
         line = [] of {Ref, Int32}
         # Where commands end in the line: the index of the cell after.
         ends = [] of {Int32, CommandMark}
+        # The marked rows of the line: the index of their first cell.
+        marked = [] of {Int32, RowFlags, CommandMark?}
         ref = Ref.new(@head, 0)
         loop do
           if reflow
             line.clear
             ends.clear
-            command = nil
+            marked.clear
             first = ref
-            marks = RowFlags::None
             loop do
-              marks |= ref.flags & RowFlags::MARKS
-              command = ref.page.command_start(ref.row) || command
+              marks = ref.flags & RowFlags::MARKS
+              command = ref.page.command_start(ref.row)
+              if command || !marks.none?
+                # Blanks before a prompt within a line belong to what is before it.
+                lead = ref.flags.continued? ? ref.cells.index { |c| !c.blank? && c.rune != 0x20 } : nil
+                marked << {line.size + (lead || 0), marks, command}
+              end
               wrapped = ref.flags.wrapped?
               n = @cols
               # A wide cell that went on to the next row left a spacer.
@@ -312,19 +318,26 @@ module VTUtil
               end
               line.delete_at(keep..) if keep < line.size
             end
-            writer.line(first.flags | marks, command) do
+            writer.line(first.flags) do
               line.each_with_index do |(r, c), i|
                 while (stop = ends.first?) && stop[0] <= i
                   writer.end_command(stop[1])
                   ends.shift
                 end
                 writer.put(r, c, @pins, moves)
+                # Only now is the writer on the row that holds the cell.
+                while (mark = marked.first?) && mark[0] <= i
+                  writer.mark(mark[1], mark[2])
+                  marked.shift
+                end
               end
               ends.each { |(_, mark)| writer.end_command(mark) }
+              marked.each { |(_, flags, command)| writer.mark(flags, command) }
             end
             last_pins(ref, moves, writer)
           else
-            writer.line(ref.flags & ~(RowFlags::Wrapped | RowFlags::Continued), ref.page.command_start(ref.row)) do
+            writer.line(ref.flags) do
+              writer.mark(ref.flags & RowFlags::MARKS, ref.page.command_start(ref.row))
               Math.min(@cols, cols).times do |c|
                 cell = ref[c]
                 if c == cols - 1 && cell.width.wide?
@@ -444,20 +457,23 @@ module VTUtil
         @row = -1
         @col = 0
         @flags = RowFlags::None
-        @marks = RowFlags::None
 
         def initialize(@cols : Int32, @pool : CellPool)
           @head = @tail = Page.new(@cols, pool: @pool)
         end
 
-        # Starts a logical line with the size flags of *flags*, and its
-        # marks and *command* on the first row, yields to fill it and ends it.
-        def line(flags : RowFlags, command : CommandMark?, &) : Nil
+        # Starts a logical line with the size flags of *flags* and yields to
+        # fill it.
+        def line(flags : RowFlags, &) : Nil
           @flags = flags & RowFlags::SIZE
-          @marks = flags & RowFlags::MARKS
           new_row(false)
-          @tail.set_command_start(@row, command) if command
           yield
+        end
+
+        # Adds *marks* to the row, and the *command* whose output starts on it.
+        def mark(marks : RowFlags, command : CommandMark?) : Nil
+          @tail.flag(@row, marks, true)
+          @tail.set_command_start(@row, command) if command
         end
 
         # Ends the output of the command of *mark* before column *col* of the
@@ -475,7 +491,7 @@ module VTUtil
           end
           @row = @tail.add_row
           flags = @flags | RowFlags::Dirty
-          flags |= continued ? RowFlags::Continued : @marks
+          flags |= RowFlags::Continued if continued
           @tail.set_flags(@row, flags)
           @total += 1
           @col = 0
