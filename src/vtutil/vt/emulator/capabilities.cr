@@ -61,7 +61,7 @@ class VTUtil::Emulator
   # setting and stack, bracketed paste, focus reports, strikethrough,
   # overline, synchronized output, hyperlinks, notifications, Sixel and
   # progress.
-  private FEATURES = {"T3", "Cw", "Lr", "M", "Sc7", "U", "Uw#{UnicodeWidth::UNICODE_VERSION.partition('.')[0]}",
+  private FEATURES = {"T3", "Cw", "Lr", "M", "Sc7", "U", "Uw#{UnicodeUtil::UNICODE_VERSION.partition('.')[0]}",
                       "Ts3", "B", "F", "Gs", "Go", "Sy", "H", "No", "Sx", "P"}
 
   # Returns the features the terminal has, as iTerm2 writes them in

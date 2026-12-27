@@ -1,4 +1,4 @@
-require "unicode_width"
+require "unicodeutil"
 require "./modes"
 require "./screen/screen"
 require "./events"
