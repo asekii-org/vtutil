@@ -126,6 +126,21 @@ term.html          # a <pre> with colors, attributes and links; html(io) writes 
 term.size          # columns and rows
 ```
 
+## Searching
+
+```crystal
+term.search("error") # from the bottom up, ignoring case; or a Regex
+term.search_next     # the next one up; false: down
+matches = term.search_matches
+matches.size
+matches.index(&.current?) # 0 for the lowest match
+term.text(matches[0].from, matches[0].to)
+term.clear_search
+```
+
+`search_matches` reads the whole history on each call. Keep its result until
+something changes, give it a *limit*, or `break` from `each_search_match`.
+
 ## Options
 
 ```crystal
