@@ -254,7 +254,7 @@ module VTUtil
       clear_selection
       clear_search
       leave_view
-      forget_output_end
+      @running_command = nil
       @image_store.try(&.clear)
       graphics.clear
       @modes.reset

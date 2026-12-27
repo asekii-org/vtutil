@@ -111,6 +111,22 @@ module VTUtil
     end
 
     # :nodoc:
+    # What is known of a command, kept on the row its output starts on. Its
+    # page drops it with the row; the terminal updates the one that runs.
+    class CommandMark
+      getter id : Int64
+      property command_line : String?
+      property exit_code : Int32? = nil
+      property? running = true
+      # Whether the output starts on the row of the command's own prompt,
+      # rather than on a row the next prompt may share.
+      getter? inline : Bool
+
+      def initialize(@id : Int64, @command_line : String?, @inline : Bool)
+      end
+    end
+
+    # :nodoc:
     # A block of rows of one width with their own styles and clusters. Rows
     # point at blocks of cells, so rows of a page swap without copying
     # cells. Pages away from the screen are compressed (`#freeze`) and
@@ -130,6 +146,10 @@ module VTUtil
       getter links = LinkSet.new(NO_LINK)
       @clusters : Hash(Int32, String)
       @multis = {} of Int32 => MultiCell
+      # The commands whose output starts on a row, and the column where one
+      # ends on it, by the row's cell block, so they go where the row goes.
+      @command_starts = {} of Int32 => CommandMark
+      @command_ends = {} of Int32 => {Int32, CommandMark}
       # Per row: `RowFlags` in the low half, the cell block in the high half.
       @rows : Slice(UInt64)
       @cells : Slice(Packed)
@@ -174,6 +194,7 @@ module VTUtil
         n.times do
           r = @size - 1
           clear(r, 0, @cols, Packed::EMPTY)
+          forget_commands(r)
           @rows[r] = @rows[r] & 0xffff_ffff_0000_0000_u64
           @size -= 1
         end
@@ -203,9 +224,52 @@ module VTUtil
         @rows[r] |= RowFlags::Dirty.value
       end
 
+      # Whether a command's output starts on a row of the page.
+      def commands? : Bool
+        !@command_starts.empty?
+      end
+
+      # Returns the command whose output starts on row *r*.
+      def command_start(r : Int32) : CommandMark?
+        @command_starts[block(r)]? unless @command_starts.empty?
+      end
+
+      def set_command_start(r : Int32, mark : CommandMark) : Nil
+        @command_starts[block(r)] = mark
+      end
+
+      # Returns the column before which a command's output ends on row *r*,
+      # and the command.
+      def command_end(r : Int32) : {Int32, CommandMark}?
+        @command_ends[block(r)]? unless @command_ends.empty?
+      end
+
+      def set_command_end(r : Int32, col : Int32, mark : CommandMark) : Nil
+        @command_ends[block(r)] = {col, mark}
+      end
+
+      def forget_commands(r : Int32) : Nil
+        @command_starts.delete(block(r)) unless @command_starts.empty?
+        @command_ends.delete(block(r)) unless @command_ends.empty?
+      end
+
+      # Gives row *dr* of *dst* the commands of row *sr* of *src*.
+      def self.copy_commands(src : Page, sr : Int32, dst : Page, dr : Int32) : Nil
+        start = src.command_start(sr)
+        stop = src.command_end(sr)
+        dst.forget_commands(dr)
+        dst.set_command_start(dr, start) if start
+        dst.set_command_end(dr, *stop) if stop
+      end
+
+      @[AlwaysInline]
+      private def block(r : Int32) : Int32
+        (@rows[r] >> 32).to_i32!
+      end
+
       @[AlwaysInline]
       private def base(r : Int32) : Int32
-        (@rows[r] >> 32).to_i32! * @cols
+        block(r) * @cols
       end
 
       # Returns the cells of row *r*. Writes go through `#write`.

@@ -11,9 +11,6 @@ module VTUtil
     # down to the bottom, rather than rewrapping it.
     property? redraws_prompt = false
 
-    # Where the last command's output ended.
-    @output_end : Pin? = nil
-
     # Marks the cursor's row as the start of a prompt (OSC 133 A), which
     # `#scroll_to_prompt` finds; *continuation* marks a further row of it.
     # Emits `Event::Prompt` for a new prompt.
@@ -21,6 +18,7 @@ module VTUtil
       @screen.mark(continuation ? RowFlags::SecondaryPrompt : RowFlags::Prompt)
       touch
       return if continuation
+      close_command
       @command_line = nil
       emit Event::Prompt.new
     end
@@ -30,6 +28,7 @@ module VTUtil
     def mark_output(command_line : String? = nil) : Nil
       @screen.mark(RowFlags::Output)
       @command_line = command_line if command_line
+      open_command
       touch
       emit Event::CommandStarted.new(@command_line)
     end
@@ -41,9 +40,7 @@ module VTUtil
     def mark_command_finished(exit_code : Int32? = nil, command_line : String? = nil) : Nil
       @command_line = command_line if command_line
       @screen.mark_failed if exit_code && exit_code != 0
-      forget_output_end
-      ref = main.list[main.cursor.y]
-      @output_end = main.list.track(Pin.new(ref.page, ref.row, main.cursor.x))
+      close_command(exit_code)
       touch
       emit Event::CommandFinished.new(exit_code, @command_line)
     end
@@ -80,33 +77,6 @@ module VTUtil
       scroll_to_row(delta, &.mark?)
     end
 
-    # Returns what the last command printed, from its `#mark_output` to its
-    # `#mark_command_finished` or the next prompt; nil when no output is
-    # marked.
-    def last_command_output : String?
-      list = main.list
-      start = list[main.cursor.y]
-      until start.flags.output?
-        start = list.offset(start, -1) || return
-      end
-      bottom = list.active_top + main.cursor.y
-      stop = start
-      while (following = list.offset(stop, 1)) && !following.flags.prompt? && list.index(following) <= bottom
-        stop = following
-      end
-      col = list.cols - 1
-      if (pin = @output_end) && list.index(start) <= (at = list.index(pin.ref)) <= list.index(stop)
-        if pin.col > 0
-          stop, col = pin.ref, pin.col - 1
-        elsif at == list.index(start)
-          return ""
-        else
-          stop = list.offset(pin.ref, -1) || stop
-        end
-      end
-      text_between(list, start, 0, stop, col)
-    end
-
     private def scroll_to_row(delta : Int32, & : RowFlags -> Bool) : Bool
       return false if delta == 0
       list = shown_screen.list
@@ -120,12 +90,6 @@ module VTUtil
         return true
       end
       false
-    end
-
-    private def forget_output_end : Nil
-      return unless pin = @output_end
-      each_screen(&.list.untrack(pin))
-      @output_end = nil
     end
   end
 end
