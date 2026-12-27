@@ -777,11 +777,12 @@ module VTUtil
         page.dirty(r.row)
       end
 
-      # Blanks row *y* and clears its flags.
+      # Blanks row *y* and clears its flags and commands.
       def clear_row(y : Int32) : Nil
         erase(y, 0, cols)
         r = ref(y)
         r.page.set_flags(r.row, RowFlags::Dirty)
+        r.page.forget_commands(r.row)
       end
 
       # EL (DECSEL with *selective*): 0 to the end of the row, 1 from its

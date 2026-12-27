@@ -208,6 +208,7 @@ module VTUtil
       def copy_row(src : Ref, dst : Ref, cols : Int32) : Nil
         cols.times { |c| Page.copy(src.page, src.row, c, dst.page, dst.row, c) }
         dst.page.set_flags(dst.row, src.flags | RowFlags::Dirty)
+        Page.copy_commands(src.page, src.row, dst.page, dst.row)
       end
 
       # Moves active row *from* to active row *to*: swaps them within a
@@ -279,18 +280,24 @@ module VTUtil
         writer = Writer.new(cols, @pool)
         moves = {} of Pin => {Page, Int32, Int32}
         line = [] of {Ref, Int32}
+        # Where commands end in the line: the index of the cell after.
+        ends = [] of {Int32, CommandMark}
         ref = Ref.new(@head, 0)
         loop do
           if reflow
             line.clear
+            ends.clear
+            command = nil
             first = ref
             marks = RowFlags::None
             loop do
               marks |= ref.flags & RowFlags::MARKS
+              command = ref.page.command_start(ref.row) || command
               wrapped = ref.flags.wrapped?
               n = @cols
               # A wide cell that went on to the next row left a spacer.
               n -= 1 if wrapped && ref[@cols - 1].width.head?
+              ref.page.command_end(ref.row).try { |(col, mark)| ends << {line.size + Math.min(col, n), mark} }
               n.times { |c| line << {ref, c} }
               break unless wrapped
               ref = offset(ref, 1) || break
@@ -305,12 +312,19 @@ module VTUtil
               end
               line.delete_at(keep..) if keep < line.size
             end
-            writer.line(first.flags | marks) do
-              line.each { |(r, c)| writer.put(r, c, @pins, moves) }
+            writer.line(first.flags | marks, command) do
+              line.each_with_index do |(r, c), i|
+                while (stop = ends.first?) && stop[0] <= i
+                  writer.end_command(stop[1])
+                  ends.shift
+                end
+                writer.put(r, c, @pins, moves)
+              end
+              ends.each { |(_, mark)| writer.end_command(mark) }
             end
             last_pins(ref, moves, writer)
           else
-            writer.line(ref.flags & ~(RowFlags::Wrapped | RowFlags::Continued)) do
+            writer.line(ref.flags & ~(RowFlags::Wrapped | RowFlags::Continued), ref.page.command_start(ref.row)) do
               Math.min(@cols, cols).times do |c|
                 cell = ref[c]
                 if c == cols - 1 && cell.width.wide?
@@ -319,6 +333,7 @@ module VTUtil
                   writer.put(ref, c, @pins, moves)
                 end
               end
+              ref.page.command_end(ref.row).try { |(col, mark)| writer.end_command(mark, Math.min(col, cols)) }
             end
             last_pins(ref, moves, writer)
           end
@@ -436,12 +451,19 @@ module VTUtil
         end
 
         # Starts a logical line with the size flags of *flags*, and its
-        # marks on the first row, yields to fill it and ends it.
-        def line(flags : RowFlags, &) : Nil
+        # marks and *command* on the first row, yields to fill it and ends it.
+        def line(flags : RowFlags, command : CommandMark?, &) : Nil
           @flags = flags & RowFlags::SIZE
           @marks = flags & RowFlags::MARKS
           new_row(false)
+          @tail.set_command_start(@row, command) if command
           yield
+        end
+
+        # Ends the output of the command of *mark* before column *col* of the
+        # row, by default after what was written.
+        def end_command(mark : CommandMark, col : Int32 = @col) : Nil
+          @tail.set_command_end(@row, col, mark)
         end
 
         private def new_row(continued : Bool) : Nil

@@ -43,20 +43,14 @@ module VTUtil
     # *alternate*, with its history unless *history* is false, and then its
     # cursor, as the escape sequences that recreate them in a fresh terminal
     # of the same size: styles, hyperlinks, wide and sized text, wraps, line
-    # sizes, shell integration marks (prompts with *click_events*) and where
-    # the last command's output ended. *placements* writes the images placed
+    # sizes, shell integration marks (prompts with *click_events*) and the
+    # commands with their ends. *placements* writes the images placed
     # on each row, called with the cursor on that row.
     def replay(io : IO, *, history : Bool = true, alternate : Bool = false, click_events : Int32 = 0,
                placements : Proc(Placement, Nil)? = nil) : Nil
       screen = alternate ? @alt : @pages[@page]
       list = screen.list
       Replay.new(io, self, list, click_events, placements).write(history ? list.first_shown : list.active_top, screen.cursor)
-    end
-
-    # :nodoc:
-    # Where the last command's output ended when that is in *list*.
-    def output_end(list : PageList) : Pin?
-      @output_end if list.same?(main.list)
     end
 
     # Writes rows as the escape sequences that recreate them.
@@ -112,7 +106,6 @@ module VTUtil
           end
         end
         @carry = false
-        output_end(ref)
         marks(ref)
         placements(index)
         if after.nil?
@@ -168,24 +161,45 @@ module VTUtil
         @pending = true
       end
 
-      # Writes OSC 133 D where the last command's output ended, when that is
-      # on *ref*.
-      private def output_end(ref : Ref) : Nil
-        pin = @terminal.output_end(@list) || return
-        return unless pin.ref.same?(ref)
-        move(pin.col)
-        @io << "\e]133;D\e\\"
+      # Writes OSC 133 D where the output of the command of *stop* ended.
+      private def output_end(ref : Ref, stop : {Int32, CommandMark}) : Nil
+        col, command = stop
+        # After the last column the cursor waits to wrap, as it did then.
+        move(col) if col < @terminal.row_width(ref)
+        @io << "\e]133;D"
+        command.exit_code.try { |code| @io << ';' << code }
+        @io << "\e\\"
       end
 
-      # Writes the shell integration marks of *ref*.
+      # Writes OSC 133 C with the command line of *command* when known.
+      private def output_start(command : CommandMark?) : Nil
+        @io << "\e]133;C"
+        command.try(&.command_line).try { |line| @io << ";cmdline_url=" << URI.encode_path_segment(line) }
+        @io << "\e\\"
+      end
+
+      # Writes the shell integration marks of *ref*, in the order they came:
+      # the end of a command, one without output, the prompt after them.
       private def marks(ref : Ref) : Nil
         flags = ref.flags
+        start = ref.page.command_start(ref.row)
+        stop = ref.page.command_end(ref.row)
+        own = !!start && !!stop && stop[1].same?(start)
+        output_end(ref, stop) if stop && !own
+        before = flags.output? && !!start && !start.inline?
+        if before
+          output_start(start)
+          output_end(ref, stop) if stop && own
+        end
         if flags.prompt?
           @io << (@click_events == 0 ? "\e]133;A\e\\" : "\e]133;A;click_events=#{@click_events}\e\\")
         end
         @io << "\e]133;A;k=s\e\\" if flags.secondary_prompt?
         @io << "\e]133;D;1\e\\" if flags.failed?
-        @io << "\e]133;C\e\\" if flags.output?
+        if flags.output? && !before
+          output_start(start)
+          output_end(ref, stop) if stop && own
+        end
         @io << "\e]1337;SetMark\e\\" if flags.mark?
       end
 
