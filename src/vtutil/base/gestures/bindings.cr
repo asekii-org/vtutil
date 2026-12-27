@@ -1,4 +1,5 @@
 require "./combo"
+require "./sequences"
 
 module VTUtil::Gestures
   # Actions of type *A* bound to key combos, matched by key, shifted symbol
@@ -61,18 +62,9 @@ module VTUtil::Gestures
     # Milliseconds a sequence waits for its next key.
     property timeout : Float64
 
-    private class Node(A)
-      getter children = {} of Combo => Node(A)
-      property action : A? = nil
-    end
-
-    @root = Node(A).new
-    @at : Node(A)
-    @last = 0.0
-    @path = [] of Combo
+    @sequences = Sequences(Combo, A).new
 
     def initialize(@timeout : Float64 = 1000.0)
-      @at = @root
     end
 
     # Binds the combos of *steps*, separated by blanks or joined by `>`
@@ -86,36 +78,31 @@ module VTUtil::Gestures
 
     # :ditto:
     def bind(steps : Enumerable(Combo), action : A) : self
-      node = @root
-      steps.each { |step| node = node.children[step] ||= Node(A).new }
-      raise ArgumentError.new("empty key sequence") if node.same?(@root)
-      node.action = action
+      @sequences.bind(steps, action)
       self
     end
 
     # Returns true while keys of a sequence are pressed and it is not done.
     def pending? : Bool
-      !@at.same?(@root)
+      @sequences.pending?
     end
 
     # Starts over.
     def reset : Nil
-      @at = @root
-      @path.clear
+      @sequences.reset
     end
 
     # Returns the combos pressed of the sequence under way, none when no
     # sequence is.
     def path : Array(Combo)
-      @path.dup
+      @sequences.path
     end
 
     # Returns the combos that continue the sequence under way, each with
     # the action it completes, or nil when more keys follow it; none when
     # no sequence is under way.
     def next_steps : Array({Combo, A?})
-      return [] of {Combo, A?} unless pending?
-      @at.children.map { |combo, node| {combo, node.action} }
+      @sequences.next_steps
     end
 
     # Returns the action the press *ev* at *now* completes; repeats,
@@ -124,33 +111,12 @@ module VTUtil::Gestures
     def feed(ev : KeyEvent, now : Float64 = VTUtil.now_ms, timeout : Float64 = @timeout) : A?
       return unless ev.action.press?
       return if KeyId.of(ev).modifier?
-      reset if pending? && now - @last > timeout
-      @last = now
-      found = step(@at, ev)
-      if found.nil? && pending?
-        reset
-        found = step(@root, ev)
-      end
-      unless found
-        reset
-        return
-      end
-      combo, node = found
-      if action = node.action
-        reset
-        return action
-      end
-      @path << combo
-      @at = node
-      nil
+      @sequences.feed(now, timeout) { step(ev) }
     end
 
-    private def step(from : Node(A), ev : KeyEvent) : {Combo, Node(A)}?
-      Combo.each_of(ev) do |combo|
-        if node = from.children[combo]?
-          return {combo, node}
-        end
-      end
+    private def step(ev : KeyEvent) : Combo?
+      Combo.each_of(ev) { |combo| return combo if @sequences.step?(combo) }
+      nil
     end
   end
 end

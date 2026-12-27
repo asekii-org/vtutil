@@ -5,7 +5,8 @@
 # (pointer.cr), PNG (png.cr), UTF-8 (utf8.cr) and glyphs (glyphs.cr) have
 # their API in their doc comments.
 #
-# Key gestures (gestures/combo.cr, gestures/bindings.cr), module Gestures
+# Key gestures (gestures/combo.cr, gestures/sequences.cr,
+# gestures/bindings.cr), module Gestures
 #   LOCKS = Keys::LOCKS, .normalize(mods) : Mods (without the locks)
 #   struct KeyId: a physical key, a Key or the code point of a text key
 #     .new(key), .new(char), .new(key : Key?, code : Rune); key, code
@@ -33,6 +34,14 @@
 #     #unbind(combo), #[]?(combo) : A?
 #     #match(ev) : A?          presses and repeats match, releases do not
 #       Shortcuts(Symbol).new.bind("ctrl+plus", :zoom_in).match(event)
+#   class Sequences(K, A).new: actions bound to sequences of steps of any
+#     type, the walk behind KeySequences
+#     #bind(steps : Enumerable(K), action) : self
+#     #feed(step, now = VTUtil.now_ms, timeout = nil) : A?
+#     #feed(now, timeout) { step or nil } : A?   for input that can stand
+#                              for several steps; #step?(step) tells which
+#                              one goes on
+#     #pending?, #reset, #path, #next_steps
 #   class KeySequences(A).new(timeout = 1000.0): actions bound to
 #     sequences of combos (`ctrl+a c`, `g g`), walked press by press. A
 #     key that continues no sequence starts over, as does a pause longer
@@ -83,4 +92,5 @@ require "./base/pointer"
 require "./base/glyphs"
 require "./base/motion"
 require "./base/gestures/combo"
+require "./base/gestures/sequences"
 require "./base/gestures/bindings"
