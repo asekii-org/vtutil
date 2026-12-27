@@ -1,0 +1,19 @@
+name: vtutil
+version: 0.1.0
+
+authors:
+  - shpeckman
+
+description: |
+  A headless terminal for Crystal: cells, history, images, selection and
+  search through a typed API, and an emulator that reads the escape
+  sequences of xterm, DEC and kitty into it.
+
+crystal: ">= 1.22.0"
+
+license: MIT
+
+dependencies:
+  unicode_width:
+    github: asekii-org/unicode_width
+    version: "~> 1.0"
