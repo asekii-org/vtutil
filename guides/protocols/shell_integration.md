@@ -27,6 +27,36 @@ term.scroll_to_mark(-1)
 term.cell(0, 0).mark     # => LineMark::Prompt
 ```
 
+## Commands
+
+`commands` lists the commands whose output is on the screen or in the history,
+the oldest first:
+
+```crystal
+command = term.commands.last
+command.command_line # => "ls -l"
+command.exit_code    # => 0; nil while it runs or when not told
+command.running?
+command.failed?
+command.rows         # from its prompt to the end of its output
+command.output_rows  # negative rows are history
+
+term.command_output(command)
+term.command_at(-3)  # the command on a row
+if failed = term.commands.reverse_each.find(&.failed?)
+  term.scroll_to_command(failed)
+end
+```
+
+- A command is listed once `mark_output` came, and goes with the row its output
+  starts on.
+- Its rows hold until the terminal scrolls or is resized. `command_output` and
+  `scroll_to_command` find it wherever it is by then.
+- A new prompt ends a command that `mark_command_finished` did not.
+- `Emulator#capture` and `#save` keep command lines and exit codes.
+
+## Notes
+
 - `mark_prompt` emits `Event::Prompt`, `mark_output` emits
   `Event::CommandStarted` with the command line, `mark_command_finished` emits
   `Event::CommandFinished` with the exit code and command line. Your app acts on
