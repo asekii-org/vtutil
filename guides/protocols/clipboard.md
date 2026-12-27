@@ -3,13 +3,13 @@
 Programs put text and other data on the clipboard and read it back. The calls
 are methods of `Terminal`.
 
-| Sequence                    | Form                                           | Call                               |
-|-----------------------------|------------------------------------------------|------------------------------------|
-| OSC 52 set                  | `OSC 52 ; c ; BASE64 ST` (`c`, `p`, `s`)       | `copy(text, target)`               |
-| OSC 52 read                 | `OSC 52 ; c ; ? ST`                            | `read_clipboard(mime, target) { }` |
-| OSC 5522 write              | `OSC 5522 ; type=write ST`, then `wdata`, `walias` | `copy(hash, target)`           |
-| OSC 5522 read               | `OSC 5522 ; type=read ; BASE64 MIME TYPES ST`  | `read_clipboard`, `clipboard_types` |
-| OSC 1337 CopyToClipboard    | `OSC 1337 ; CopyToClipboard= ST` … `OSC 1337 ; EndCopy ST` | `copy(text)`           |
+| Sequence                 | Form                                                       | Call                                |
+|--------------------------|------------------------------------------------------------|-------------------------------------|
+| OSC 52 set               | `OSC 52 ; c ; BASE64 ST` (`c`, `p`, `s`)                   | `copy(text, target)`                |
+| OSC 52 read              | `OSC 52 ; c ; ? ST`                                        | `read_clipboard(mime, target) { }`  |
+| OSC 5522 write           | `OSC 5522 ; type=write ST`, then `wdata`, `walias`         | `copy(hash, target)`                |
+| OSC 5522 read            | `OSC 5522 ; type=read ; BASE64 MIME TYPES ST`              | `read_clipboard`, `clipboard_types` |
+| OSC 1337 CopyToClipboard | `OSC 1337 ; CopyToClipboard= ST` … `OSC 1337 ; EndCopy ST` | `copy(text)`                        |
 
 Targets are `ClipboardTarget::Clipboard`, `Primary` and `Selection` (`c`, `p`,
 `s`); OSC 5522 knows the first two (`loc=primary`).

@@ -3,27 +3,27 @@
 Modes switch how text is written and shown. The calls are methods of
 `Terminal`, and they take a `Terminal::Mode`.
 
-| Sequence  | Form          | Call                                   |
-|-----------|---------------|----------------------------------------|
-| SM, RM    | `CSI Pm h`, `CSI Pm l`     | `set_mode(mode, true)`, `set_mode(mode, false)` |
+| Sequence       | Form                       | Call                                            |
+|----------------|----------------------------|-------------------------------------------------|
+| SM, RM         | `CSI Pm h`, `CSI Pm l`     | `set_mode(mode, true)`, `set_mode(mode, false)` |
 | DECSET, DECRST | `CSI ? Pm h`, `CSI ? Pm l` | `set_mode(mode, true)`, `set_mode(mode, false)` |
-| XTSAVE    | `CSI ? Pm s`  | `save_modes`, `save_modes(*modes)`     |
-| XTRESTORE | `CSI ? Pm r`  | `restore_modes`, `restore_modes(*modes)` |
-| DECRQM    | `CSI ? Ps $ p` | `mode?(mode)` (see [Reports](reports.md)) |
+| XTSAVE         | `CSI ? Pm s`               | `save_modes`, `save_modes(*modes)`              |
+| XTRESTORE      | `CSI ? Pm r`               | `restore_modes`, `restore_modes(*modes)`        |
+| DECRQM         | `CSI ? Ps $ p`             | `mode?(mode)` (see [Reports](reports.md))       |
 
-| `Mode`             | Sequence            | Power-on |
-|--------------------|---------------------|----------|
-| `Insert`           | IRM (4)             | off      |
-| `Newline`          | LNM                 | on       |
-| `ReverseVideo`     | DECSCNM (?5)        | off      |
-| `Origin`           | DECOM (?6)          | off      |
-| `Autowrap`         | DECAWM (?7)         | on       |
-| `CursorBlink`      | ?12                 | off      |
-| `CursorVisible`    | DECTCEM (?25)       | on       |
-| `ReverseWrap`      | ?45                 | off      |
-| `LeftRightMargins` | DECLRMM (?69)       | off      |
-| `PageCoupling`     | DECPCCM (?64)       | on       |
-| `AltScreen`        | ?47, ?1047, ?1049   | off      |
+| `Mode`             | Sequence          | Power-on |
+|--------------------|-------------------|----------|
+| `Insert`           | IRM (4)           | off      |
+| `Newline`          | LNM               | on       |
+| `ReverseVideo`     | DECSCNM (?5)      | off      |
+| `Origin`           | DECOM (?6)        | off      |
+| `Autowrap`         | DECAWM (?7)       | on       |
+| `CursorBlink`      | ?12               | off      |
+| `CursorVisible`    | DECTCEM (?25)     | on       |
+| `ReverseWrap`      | ?45               | off      |
+| `LeftRightMargins` | DECLRMM (?69)     | off      |
+| `PageCoupling`     | DECPCCM (?64)     | on       |
+| `AltScreen`        | ?47, ?1047, ?1049 | off      |
 
 ```crystal
 term.set_mode(:insert)

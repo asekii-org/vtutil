@@ -3,13 +3,13 @@
 These sequences make the cursor's row double width, or one half of double
 height text. The calls are methods of `Terminal`.
 
-| Sequence | Form              | Call                          |
-|----------|-------------------|-------------------------------|
-| DECSWL   | `ESC # 5`         | `line_size = :single`         |
-| DECDWL   | `ESC # 6`         | `line_size = :double_width`   |
-| DECDHL   | `ESC # 3`         | `line_size = :double_top`     |
-| DECDHL   | `ESC # 4`         | `line_size = :double_bottom`  |
-| DECALN   | `ESC # 8`         | `alignment_test`              |
+| Sequence | Form      | Call                         |
+|----------|-----------|------------------------------|
+| DECSWL   | `ESC # 5` | `line_size = :single`        |
+| DECDWL   | `ESC # 6` | `line_size = :double_width`  |
+| DECDHL   | `ESC # 3` | `line_size = :double_top`    |
+| DECDHL   | `ESC # 4` | `line_size = :double_bottom` |
+| DECALN   | `ESC # 8` | `alignment_test`             |
 
 ```crystal
 term.move_to(0, 0)

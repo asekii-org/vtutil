@@ -4,10 +4,10 @@
 them into calls of a `Terminal`. The program gets its keyboard, mouse, pastes
 and reports as the bytes it expects.
 
-| Require             | Gives                                                       |
-|---------------------|-------------------------------------------------------------|
-| `vtutil/vt`         | `Emulator`: bytes in, terminal calls and replies out        |
-| `vtutil/vt/report`  | `Report`: the status and resume reports a program sends     |
+| Require            | Gives                                                   |
+|--------------------|---------------------------------------------------------|
+| `vtutil/vt`        | `Emulator`: bytes in, terminal calls and replies out    |
+| `vtutil/vt/report` | `Report`: the status and resume reports a program sends |
 
 ## Feeding it
 

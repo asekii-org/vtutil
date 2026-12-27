@@ -4,26 +4,26 @@ SGR sets the colors and attributes of the text written next; here that is a
 `Terminal::Pen`. XTPUSHSGR and XTPOPSGR keep pens on a stack. The calls are
 methods of `Terminal`.
 
-| Sequence  | Form                          | Call                                  |
-|-----------|-------------------------------|---------------------------------------|
-| SGR       | `CSI Pm m`                    | `pen=`, `with_pen`                    |
-| XTPUSHSGR | `CSI Pm # {` (also `# p`)     | `push_pen`, `push_pen(parts)`         |
-| XTPOPSGR  | `CSI # }` (also `# q`)        | `pop_pen`                             |
+| Sequence  | Form                      | Call                          |
+|-----------|---------------------------|-------------------------------|
+| SGR       | `CSI Pm m`                | `pen=`, `with_pen`            |
+| XTPUSHSGR | `CSI Pm # {` (also `# p`) | `push_pen`, `push_pen(parts)` |
+| XTPOPSGR  | `CSI # }` (also `# q`)    | `pop_pen`                     |
 
-| SGR parameter                          | `Pen.new` / `Pen#with` argument               |
-|----------------------------------------|-----------------------------------------------|
-| 0                                      | `Pen::DEFAULT`                                |
-| 1, 2, 3                                | `bold:`, `faint:`, `italic:`                  |
-| 4, 4:0-5, 21                           | `underline:` (`:single`, `:double`, `:curly`, `:dotted`, `:dashed`) |
-| 5, 6                                   | `blink:`                                      |
-| 7, 8, 9                                | `reverse:`, `invisible:`, `struck:`           |
-| 53, 55                                 | `overline:`                                   |
-| 22-25, 27-29                           | the same arguments `false` (22: bold and faint) |
-| 30-37, 90-97, 38;5;n                   | `fg: 0..255`                                  |
-| 38;2;r;g;b                             | `fg: "#rrggbb"` or `Color.rgb(r, g, b)`       |
-| 39                                     | `fg: Color::FOREGROUND`                       |
-| 40-49, 100-107                         | `bg:`, likewise                               |
-| 58, 59                                 | `underline_color:`, nil                       |
+| SGR parameter        | `Pen.new` / `Pen#with` argument                                     |
+|----------------------|---------------------------------------------------------------------|
+| 0                    | `Pen::DEFAULT`                                                      |
+| 1, 2, 3              | `bold:`, `faint:`, `italic:`                                        |
+| 4, 4:0-5, 21         | `underline:` (`:single`, `:double`, `:curly`, `:dotted`, `:dashed`) |
+| 5, 6                 | `blink:`                                                            |
+| 7, 8, 9              | `reverse:`, `invisible:`, `struck:`                                 |
+| 53, 55               | `overline:`                                                         |
+| 22-25, 27-29         | the same arguments `false` (22: bold and faint)                     |
+| 30-37, 90-97, 38;5;n | `fg: 0..255`                                                        |
+| 38;2;r;g;b           | `fg: "#rrggbb"` or `Color.rgb(r, g, b)`                             |
+| 39                   | `fg: Color::FOREGROUND`                                             |
+| 40-49, 100-107       | `bg:`, likewise                                                     |
+| 58, 59               | `underline_color:`, nil                                             |
 
 ```crystal
 term.pen = VTUtil::Terminal::Pen.new(fg: 1, bold: true)

@@ -3,15 +3,15 @@
 These sequences blank part of the row or the screen, clear the history, and
 protect text from selective erases. The calls are methods of `Terminal`.
 
-| Sequence | Form             | Call                                   |
-|----------|------------------|----------------------------------------|
-| EL       | `CSI Ps K`       | `erase_line(what)`                     |
-| ED       | `CSI Ps J`       | `erase_display(what)`                  |
-| ED 3     | `CSI 3 J`        | `clear_history`                        |
-| ED 22    | `CSI 22 J`       | `scroll_out`                           |
-| DECSEL   | `CSI ? Ps K`     | `erase_line(what, selective: true)`    |
-| DECSED   | `CSI ? Ps J`     | `erase_display(what, selective: true)` |
-| DECSCA   | `CSI Ps " q`     | `protected=`                           |
+| Sequence | Form         | Call                                   |
+|----------|--------------|----------------------------------------|
+| EL       | `CSI Ps K`   | `erase_line(what)`                     |
+| ED       | `CSI Ps J`   | `erase_display(what)`                  |
+| ED 3     | `CSI 3 J`    | `clear_history`                        |
+| ED 22    | `CSI 22 J`   | `scroll_out`                           |
+| DECSEL   | `CSI ? Ps K` | `erase_line(what, selective: true)`    |
+| DECSED   | `CSI ? Ps J` | `erase_display(what, selective: true)` |
+| DECSCA   | `CSI Ps " q` | `protected=`                           |
 
 *Ps* 0, 1 and 2 are the `Erase` values `:to_end`, `:to_start` and `:all`; the
 cursor's cell is erased in the first two. DECSCA 1 is `protected = true`, 0

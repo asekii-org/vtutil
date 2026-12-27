@@ -3,17 +3,17 @@
 Printable text goes in at the cursor with the pen; the C0 controls move the
 cursor or invoke character sets. The calls are methods of `Terminal`.
 
-| Sequence           | Form         | Call                                          |
-|--------------------|--------------|-----------------------------------------------|
-| printable text     | UTF-8        | `write(text)`, `write(char)`                  |
-| printable ASCII    | 0x20-0x7e    | `write_ascii(bytes)`                          |
-| REP                | `CSI Pn b`   | `repeat(n)`                                   |
-| BEL                | 0x07         | `bell`                                        |
-| BS                 | 0x08         | `backspace`                                   |
-| HT                 | 0x09         | `tab`                                         |
-| LF, VT, FF         | 0x0a-0x0c    | `index`, then `carriage_return` with LNM      |
-| CR                 | 0x0d         | `carriage_return`                             |
-| SO, SI             | 0x0e, 0x0f   | `invoke(1)`, `invoke(0)`                      |
+| Sequence        | Form       | Call                                     |
+|-----------------|------------|------------------------------------------|
+| printable text  | UTF-8      | `write(text)`, `write(char)`             |
+| printable ASCII | 0x20-0x7e  | `write_ascii(bytes)`                     |
+| REP             | `CSI Pn b` | `repeat(n)`                              |
+| BEL             | 0x07       | `bell`                                   |
+| BS              | 0x08       | `backspace`                              |
+| HT              | 0x09       | `tab`                                    |
+| LF, VT, FF      | 0x0a-0x0c  | `index`, then `carriage_return` with LNM |
+| CR              | 0x0d       | `carriage_return`                        |
+| SO, SI          | 0x0e, 0x0f | `invoke(1)`, `invoke(0)`                 |
 
 ```crystal
 term.write("hello\n")

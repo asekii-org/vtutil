@@ -20,13 +20,13 @@ Needs Crystal 1.22. It links no graphics library.
 
 ## Usage
 
-| Require            | Gives                                                        |
-|--------------------|--------------------------------------------------------------|
-| `vtutil`           | everything below                                             |
-| `vtutil/vt`        | the same: `Emulator`, `Report`, `FileTransfer`, `Terminal`   |
-| `vtutil/vt/report` | `Report` and what it needs                                   |
-| `vtutil/term`      | `Terminal`, its events and images, without the emulator      |
-| `vtutil/base`      | `Cell`, `Color`, `Key`, `Mods`, `PointerShape` and the like  |
+| Require            | Gives                                                       |
+|--------------------|-------------------------------------------------------------|
+| `vtutil`           | everything below                                            |
+| `vtutil/vt`        | the same: `Emulator`, `Report`, `FileTransfer`, `Terminal`  |
+| `vtutil/vt/report` | `Report` and what it needs                                  |
+| `vtutil/term`      | `Terminal`, its events and images, without the emulator     |
+| `vtutil/base`      | `Cell`, `Color`, `Key`, `Mods`, `PointerShape` and the like |
 
 ```crystal
 require "vtutil"

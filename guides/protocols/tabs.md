@@ -3,15 +3,15 @@
 Tab stops are columns the cursor jumps to. The calls are methods of
 `Terminal`; columns count from 0.
 
-| Sequence      | Form                     | Call                         |
-|---------------|--------------------------|------------------------------|
-| HT, CHT       | 0x09, `CSI Pn I`         | `tab`, `tab(n)`              |
-| CBT           | `CSI Pn Z`               | `back_tab(n)`                |
-| HTS           | `ESC H`                  | `set_tab`                    |
-| TBC           | `CSI 0 g`, `CSI 3 g`     | `clear_tab`, `clear_tabs`    |
-| DECST8C       | `CSI ? 5 W`              | `reset_tabs`                 |
-| DECTABSR      | `DCS 2 $ u … ST`         | `tab_stops`                  |
-| DECRSPS 2     | `DCS 2 $ t … ST`         | `tab_stops=`                 |
+| Sequence  | Form                 | Call                      |
+|-----------|----------------------|---------------------------|
+| HT, CHT   | 0x09, `CSI Pn I`     | `tab`, `tab(n)`           |
+| CBT       | `CSI Pn Z`           | `back_tab(n)`             |
+| HTS       | `ESC H`              | `set_tab`                 |
+| TBC       | `CSI 0 g`, `CSI 3 g` | `clear_tab`, `clear_tabs` |
+| DECST8C   | `CSI ? 5 W`          | `reset_tabs`              |
+| DECTABSR  | `DCS 2 $ u … ST`     | `tab_stops`               |
+| DECRSPS 2 | `DCS 2 $ t … ST`     | `tab_stops=`              |
 
 ```crystal
 term.clear_tabs

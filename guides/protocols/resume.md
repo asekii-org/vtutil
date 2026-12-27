@@ -4,10 +4,10 @@ Programs report the command that starts them again where they left off, so a
 host can do so after a restart. The calls are methods of
 `Tesserula::Resume::Records` (`require "tesserula/program"`).
 
-| Sequence            | Form                                                         | Call                    |
-|---------------------|--------------------------------------------------------------|-------------------------|
-| OSC 7577            | `OSC 7577 ; pid=PID:time=UNIX:argv=B64,B64:cwd=B64:mac=SHA256 ST` | `report(pid, argv, cwd)` |
-| OSC 7577 `clear=1`  | `OSC 7577 ; pid=PID:time=UNIX:clear=1:mac=SHA256 ST`         | `clear(pid)`            |
+| Sequence           | Form                                                              | Call                     |
+|--------------------|-------------------------------------------------------------------|--------------------------|
+| OSC 7577           | `OSC 7577 ; pid=PID:time=UNIX:argv=B64,B64:cwd=B64:mac=SHA256 ST` | `report(pid, argv, cwd)` |
+| OSC 7577 `clear=1` | `OSC 7577 ; pid=PID:time=UNIX:clear=1:mac=SHA256 ST`              | `clear(pid)`             |
 
 ```crystal
 records = Tesserula::Resume::Records.new(leader_pid)

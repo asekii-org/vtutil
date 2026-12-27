@@ -3,13 +3,13 @@
 kitty's multiple cursors show more cells as cursors, for editors with more than
 one place to type. The calls are methods of `Terminal`.
 
-| Sequence | Form | Call |
-|----------|------|------|
-| set | `CSI > shape ; 2 : y : x ; … SP q` | `add_cursor(x, y, style)` |
-| set at the cursor | `CSI > shape ; 0 SP q` | `add_cursor(*cursor, style)` |
-| set in rectangles | `CSI > shape ; 4 : top : left : bottom : right SP q` | `add_cursor` per cell |
-| remove | `CSI > 0 ; 2 : y : x SP q` | `remove_cursor(x, y)` |
-| remove all | `CSI > 0 ; 4 SP q` | `clear_cursors` |
+| Sequence          | Form                                                 | Call                         |
+|-------------------|------------------------------------------------------|------------------------------|
+| set               | `CSI > shape ; 2 : y : x ; … SP q`                   | `add_cursor(x, y, style)`    |
+| set at the cursor | `CSI > shape ; 0 SP q`                               | `add_cursor(*cursor, style)` |
+| set in rectangles | `CSI > shape ; 4 : top : left : bottom : right SP q` | `add_cursor` per cell        |
+| remove            | `CSI > 0 ; 2 : y : x SP q`                           | `remove_cursor(x, y)`        |
+| remove all        | `CSI > 0 ; 4 SP q`                                   | `clear_cursors`              |
 
 ```crystal
 term.add_cursor(4, 2)                 # the cursor's style

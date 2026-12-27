@@ -3,15 +3,15 @@
 These sequences insert or delete cells, rows and columns at the cursor and
 move the rest over. The calls are methods of `Terminal`.
 
-| Sequence | Form            | Call                 |
-|----------|-----------------|----------------------|
-| ICH      | `CSI Pn @`      | `insert_chars(n)`    |
-| DCH      | `CSI Pn P`      | `delete_chars(n)`    |
-| ECH      | `CSI Pn X`      | `erase_chars(n)`     |
-| IL       | `CSI Pn L`      | `insert_lines(n)`    |
-| DL       | `CSI Pn M`      | `delete_lines(n)`    |
-| DECIC    | `CSI Pn ' }`    | `insert_columns(n)`  |
-| DECDC    | `CSI Pn ' ~`    | `delete_columns(n)`  |
+| Sequence | Form         | Call                |
+|----------|--------------|---------------------|
+| ICH      | `CSI Pn @`   | `insert_chars(n)`   |
+| DCH      | `CSI Pn P`   | `delete_chars(n)`   |
+| ECH      | `CSI Pn X`   | `erase_chars(n)`    |
+| IL       | `CSI Pn L`   | `insert_lines(n)`   |
+| DL       | `CSI Pn M`   | `delete_lines(n)`   |
+| DECIC    | `CSI Pn ' }` | `insert_columns(n)` |
+| DECDC    | `CSI Pn ' ~` | `delete_columns(n)` |
 
 ```crystal
 term.move_to(0, 0)

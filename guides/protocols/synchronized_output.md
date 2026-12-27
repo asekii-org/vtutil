@@ -3,10 +3,10 @@
 A terminal can hold back what it shows while a program changes the screen,
 then show every change in one frame. The calls are methods of `Terminal`.
 
-| Sequence  | Form                          | Call                        |
-|-----------|-------------------------------|-----------------------------|
-| mode 2026 | `CSI ? 2026 h`, `CSI ? 2026 l` | `begin_update`, `end_update` |
-| pending mode (older form) | `DCS = 1 s`, `DCS = 2 s` | `begin_update`, `end_update` |
+| Sequence                  | Form                           | Call                         |
+|---------------------------|--------------------------------|------------------------------|
+| mode 2026                 | `CSI ? 2026 h`, `CSI ? 2026 l` | `begin_update`, `end_update` |
+| pending mode (older form) | `DCS = 1 s`, `DCS = 2 s`       | `begin_update`, `end_update` |
 
 ```crystal
 term.update do |t|

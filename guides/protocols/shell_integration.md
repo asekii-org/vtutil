@@ -3,15 +3,15 @@
 Shells mark where prompts, command lines and output start, and how commands
 end. The calls are methods of `Terminal`.
 
-| Sequence                 | Form                                       | Call                                      |
-|--------------------------|--------------------------------------------|-------------------------------------------|
-| OSC 133 A, OSC 633 A     | `OSC 133 ; A ST`                           | `mark_prompt`                             |
-| OSC 133 A `k=s`, P `k=s` | `OSC 133 ; P ; k=s ST`                     | `mark_prompt(continuation: true)`         |
-| OSC 133 C, OSC 633 C     | `OSC 133 ; C ; cmdline_url=… ST`           | `mark_output(command_line)`               |
-| OSC 633 E                | `OSC 633 ; E ; COMMAND LINE ST`            | the command line of the next `mark_output` |
-| OSC 133 D, OSC 633 D     | `OSC 133 ; D ; 0 ST`                       | `mark_command_finished(exit_code)`        |
-| OSC 1337 SetMark         | `OSC 1337 ; SetMark ST`                    | `set_mark`                                |
-| OSC 133 A `redraw=0`     | `OSC 133 ; A ; redraw=0 ST`                | `redraws_prompt = false`                  |
+| Sequence                 | Form                             | Call                                       |
+|--------------------------|----------------------------------|--------------------------------------------|
+| OSC 133 A, OSC 633 A     | `OSC 133 ; A ST`                 | `mark_prompt`                              |
+| OSC 133 A `k=s`, P `k=s` | `OSC 133 ; P ; k=s ST`           | `mark_prompt(continuation: true)`          |
+| OSC 133 C, OSC 633 C     | `OSC 133 ; C ; cmdline_url=… ST` | `mark_output(command_line)`                |
+| OSC 633 E                | `OSC 633 ; E ; COMMAND LINE ST`  | the command line of the next `mark_output` |
+| OSC 133 D, OSC 633 D     | `OSC 133 ; D ; 0 ST`             | `mark_command_finished(exit_code)`         |
+| OSC 1337 SetMark         | `OSC 1337 ; SetMark ST`          | `set_mark`                                 |
+| OSC 133 A `redraw=0`     | `OSC 133 ; A ; redraw=0 ST`      | `redraws_prompt = false`                   |
 
 ```crystal
 term.mark_prompt

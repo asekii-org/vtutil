@@ -4,22 +4,22 @@ These sequences move the cursor, save it and set its shape. The calls are
 methods of `Terminal`; positions count from 0, *x* before *y*, where the
 sequences count from 1, row first.
 
-| Sequence      | Form                          | Call                        |
-|---------------|-------------------------------|-----------------------------|
-| CUP, HVP      | `CSI Pl ; Pc H`, `CSI Pl ; Pc f` | `move_to(x, y)`          |
-| CUU           | `CSI Pn A`                    | `cursor_up(n)`              |
-| CUD, VPR      | `CSI Pn B`, `CSI Pn e`        | `cursor_down(n)`            |
-| CUF, HPR      | `CSI Pn C`, `CSI Pn a`        | `cursor_forward(n)`         |
-| CUB           | `CSI Pn D`                    | `cursor_back(n)`            |
-| CNL, CPL      | `CSI Pn E`, `CSI Pn F`        | `next_line(n)`, `previous_line(n)` |
-| CHA, HPA      | `CSI Pc G`, `` CSI Pc ` ``    | `column = x`                |
-| VPA           | `CSI Pl d`                    | `row = y`                   |
-| CR, BS        | 0x0d, 0x08                    | `carriage_return`, `backspace` |
-| IND, RI, NEL  | `ESC D`, `ESC M`, `ESC E`     | `index`, `reverse_index`, `newline` |
-| DECBI, DECFI  | `ESC 6`, `ESC 9`              | `back_index`, `forward_index` |
-| DECSC, SCOSC  | `ESC 7`, `CSI s`              | `save_cursor`               |
-| DECRC, SCORC  | `ESC 8`, `CSI u`              | `restore_cursor`            |
-| DECSCUSR      | `CSI Ps SP q`                 | `cursor_style=`             |
+| Sequence     | Form                             | Call                                |
+|--------------|----------------------------------|-------------------------------------|
+| CUP, HVP     | `CSI Pl ; Pc H`, `CSI Pl ; Pc f` | `move_to(x, y)`                     |
+| CUU          | `CSI Pn A`                       | `cursor_up(n)`                      |
+| CUD, VPR     | `CSI Pn B`, `CSI Pn e`           | `cursor_down(n)`                    |
+| CUF, HPR     | `CSI Pn C`, `CSI Pn a`           | `cursor_forward(n)`                 |
+| CUB          | `CSI Pn D`                       | `cursor_back(n)`                    |
+| CNL, CPL     | `CSI Pn E`, `CSI Pn F`           | `next_line(n)`, `previous_line(n)`  |
+| CHA, HPA     | `CSI Pc G`, `` CSI Pc ` ``       | `column = x`                        |
+| VPA          | `CSI Pl d`                       | `row = y`                           |
+| CR, BS       | 0x0d, 0x08                       | `carriage_return`, `backspace`      |
+| IND, RI, NEL | `ESC D`, `ESC M`, `ESC E`        | `index`, `reverse_index`, `newline` |
+| DECBI, DECFI | `ESC 6`, `ESC 9`                 | `back_index`, `forward_index`       |
+| DECSC, SCOSC | `ESC 7`, `CSI s`                 | `save_cursor`                       |
+| DECRC, SCORC | `ESC 8`, `CSI u`                 | `restore_cursor`                    |
+| DECSCUSR     | `CSI Ps SP q`                    | `cursor_style=`                     |
 
 ```crystal
 term.move_to(10, 2)              # CSI 3 ; 11 H

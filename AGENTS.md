@@ -22,11 +22,11 @@ dependencies:
 
 ## Layout
 
-| Path          | Holds                                                         |
-|---------------|---------------------------------------------------------------|
-| `base/`       | cells, colors, keys, pointer shapes, text widths              |
-| `term/`       | `Terminal`: screens, history, selection, images, events       |
-| `vt/`         | `Emulator`, `Report`, `FileTransfer`, tmux control mode       |
+| Path    | Holds                                                   |
+|---------|---------------------------------------------------------|
+| `base/` | cells, colors, keys, pointer shapes, text widths        |
+| `term/` | `Terminal`: screens, history, selection, images, events |
+| `vt/`   | `Emulator`, `Report`, `FileTransfer`, tmux control mode |
 
 `base/` requires neither other directory, `term/` only `base/`, `vt/` only
 `term/`.

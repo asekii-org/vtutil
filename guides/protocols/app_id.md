@@ -4,9 +4,9 @@ A program names itself to the desktop, which matches the window to a `.desktop`
 file and groups it with that program's windows. The call is a method of
 `Terminal`.
 
-| Sequence | Form | Call |
-|----------|------|------|
-| OSC 176 | `OSC 176 ; id ST` | `app_id = id` |
+| Sequence | Form              | Call          |
+|----------|-------------------|---------------|
+| OSC 176  | `OSC 176 ; id ST` | `app_id = id` |
 
 ```crystal
 term.on(VTUtil::Terminal::Event::AppId) { |ev| puts ev.id }

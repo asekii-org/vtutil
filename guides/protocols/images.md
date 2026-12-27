@@ -3,20 +3,20 @@
 Kitty graphics, sixel and iTerm2's inline files all end in an `Image` placed on
 the screen. The calls are methods of `Terminal` unless said otherwise.
 
-| Sequence                         | Form                                   | Call                                         |
-|----------------------------------|----------------------------------------|----------------------------------------------|
-| kitty graphics, transmit (`a=t`) | `APC G a=t,i=ID,f=100 ; BASE64 ST`     | `image_store.store(id, image, number)`       |
-| kitty graphics, put (`a=p`, `a=T`) | `APC G a=p,i=ID,p=PID,c=COLS,r=ROWS ST` | `image_store.place(id, pid, cols:, rows:, …)` |
-| kitty, relative placement (`P`, `Q`) | `APC G a=p,i=ID,P=PARENT,Q=PPID,H=X,V=Y ST` | `image_store.place(…, relative_to: placement, at: {x, y})` |
-| kitty, virtual placement (`U=1`) | `APC G a=p,U=1,i=ID,c=COLS,r=ROWS ST`  | `image_store.place_virtual`                  |
-| kitty, Unicode placeholders      | U+10EEEE with diacritics               | `virtual?(id, pid).inline`, `write_image`    |
-| kitty, delete (`a=d`)            | `APC G a=d,d=i,i=ID ST`                | `image_store.remove { }`, `release`, `delete`, `clear` |
-| kitty, frames (`a=f`, `a=c`)     | `APC G a=f,i=ID,… ; BASE64 ST`         | `Image#add_frame`, `#draw`, `#copy`, `#set_gap` |
-| kitty, animation (`a=a`)         | `APC G a=a,i=ID,s=3,v=LOOPS ST`        | `Image#play`, `#stop`, `#show`, `#loops=`    |
-| kitty, indexed colors (`f=8`, `f=16`) | `APC G a=T,f=16,s=W,v=H ; BASE64 ST` | `Image.indexed(w, h, indexes, alpha:)`       |
-| kitty, read (`a=r`)              | `APC G a=r,i=ID ; TOKEN ST`            | `Emulator#give_read_token`                   |
-| sixel                            | `DCS P1 ; P2 ; P3 q DATA ST`           | `place_image(image, cursor: …)`              |
-| OSC 1337 File                    | `OSC 1337 ; File=inline=1;width=…:BASE64 ST` | `place_image(image, cols:, rows:, contain:)` |
+| Sequence                              | Form                                         | Call                                                       |
+|---------------------------------------|----------------------------------------------|------------------------------------------------------------|
+| kitty graphics, transmit (`a=t`)      | `APC G a=t,i=ID,f=100 ; BASE64 ST`           | `image_store.store(id, image, number)`                     |
+| kitty graphics, put (`a=p`, `a=T`)    | `APC G a=p,i=ID,p=PID,c=COLS,r=ROWS ST`      | `image_store.place(id, pid, cols:, rows:, …)`              |
+| kitty, relative placement (`P`, `Q`)  | `APC G a=p,i=ID,P=PARENT,Q=PPID,H=X,V=Y ST`  | `image_store.place(…, relative_to: placement, at: {x, y})` |
+| kitty, virtual placement (`U=1`)      | `APC G a=p,U=1,i=ID,c=COLS,r=ROWS ST`        | `image_store.place_virtual`                                |
+| kitty, Unicode placeholders           | U+10EEEE with diacritics                     | `virtual?(id, pid).inline`, `write_image`                  |
+| kitty, delete (`a=d`)                 | `APC G a=d,d=i,i=ID ST`                      | `image_store.remove { }`, `release`, `delete`, `clear`     |
+| kitty, frames (`a=f`, `a=c`)          | `APC G a=f,i=ID,… ; BASE64 ST`               | `Image#add_frame`, `#draw`, `#copy`, `#set_gap`            |
+| kitty, animation (`a=a`)              | `APC G a=a,i=ID,s=3,v=LOOPS ST`              | `Image#play`, `#stop`, `#show`, `#loops=`                  |
+| kitty, indexed colors (`f=8`, `f=16`) | `APC G a=T,f=16,s=W,v=H ; BASE64 ST`         | `Image.indexed(w, h, indexes, alpha:)`                     |
+| kitty, read (`a=r`)                   | `APC G a=r,i=ID ; TOKEN ST`                  | `Emulator#give_read_token`                                 |
+| sixel                                 | `DCS P1 ; P2 ; P3 q DATA ST`                 | `place_image(image, cursor: …)`                            |
+| OSC 1337 File                         | `OSC 1337 ; File=inline=1;width=…:BASE64 ST` | `place_image(image, cols:, rows:, contain:)`               |
 
 ```crystal
 pixels = Bytes.new(16 * 16 * 4, 255_u8) # straight RGBA, rows from the top
