@@ -1,4 +1,18 @@
 class VTUtil::Terminal
+  # Returns where a match of a search is: the first and last cell, column before
+  # row, as `Terminal#text` takes them. Negative rows are history; the places
+  # hold until the terminal scrolls or is resized.
+  struct SearchMatch
+    getter from : {Int32, Int32}
+    getter to : {Int32, Int32}
+    # Returns whether it is the match `Terminal#search` or `Terminal#search_next` went to.
+    getter? current : Bool
+
+    # :nodoc:
+    def initialize(@from, @to, @current)
+    end
+  end
+
   # A logical line: the rows the text wrapped over, its text and where
   # each character of the text sits (byte offset to row index and column).
   private record Line, first : Int32, text : String, offsets : Array(Int32), places : Array({Int32, Int32}) do
@@ -50,6 +64,50 @@ class VTUtil::Terminal
     found = find(list, i, c, backward)
     damage
     found
+  end
+
+  # Returns the matches of the search (`#search`) in the history and on the
+  # screen, the lowest first, which is the order `#search` and `#search_next`
+  # go through them; at most *limit*, the lowest ones.
+  #
+  # ```
+  # term.search("error")
+  # matches = term.search_matches
+  # index = matches.index(&.current?) # => 0
+  # puts "#{index + 1} of #{matches.size}" if index
+  # ```
+  #
+  # Each call searches all the text again: keep the result until the text or
+  # the search changes.
+  def search_matches(limit : Int32 = Int32::MAX) : Array(SearchMatch)
+    matches = [] of SearchMatch
+    return matches unless limit > 0
+    each_search_match do |match|
+      matches << match
+      break if matches.size >= limit
+    end
+    matches
+  end
+
+  # Yields the matches of the search from the lowest up, reading only as much
+  # of the history as the block does not `break` from.
+  def each_search_match(& : SearchMatch ->) : Nil
+    return unless pattern = @search_pattern
+    list = shown_screen.list
+    top = list.active_top
+    current = current_match(list)
+    found = [] of {Int32, Int32}
+    index = list.total - 1
+    while index >= list.first_shown
+      line = line_at(list, index)
+      each_match(line, pattern) { |b, e| found << {b, e} }
+      while range = found.pop?
+        si, sc = line.place(range[0])
+        ei, ec = line.place(range[1])
+        yield SearchMatch.new({sc, si - top}, {ec, ei - top}, current == {si, sc, ei, ec})
+      end
+      index = line.first - 1
+    end
   end
 
   # Ends the search.

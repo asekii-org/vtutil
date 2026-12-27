@@ -134,6 +134,49 @@ describe Terminal do
     end
   end
 
+  describe "search matches" do
+    it "lists them from the bottom up with the current one" do
+      t = term(10, 3)
+      t.write("foo 1 foo\nx\nFoo\ny\nfoo")
+      t.search_matches.should be_empty
+      t.search("foo")
+      matches = t.search_matches
+      matches.map(&.from).should eq [{0, 2}, {0, 0}, {6, -2}, {0, -2}]
+      matches.map(&.to).should eq [{2, 2}, {2, 0}, {8, -2}, {2, -2}]
+      matches.map { |match| t.text(match.from, match.to) }.should eq ["foo", "Foo", "foo", "foo"]
+      4.times do |n|
+        t.search_matches.index(&.current?).should eq n
+        t.search_next.should eq n < 3
+      end
+      t.search_next(false)
+      t.search_matches.index(&.current?).should eq 2
+      t.search_matches(limit: 2).should eq matches.first(2).map { |m| Terminal::SearchMatch.new(m.from, m.to, false) }
+      t.search_matches(limit: 0).should be_empty
+      t.clear_search
+      t.search_matches.should be_empty
+    end
+
+    it "gives both ends of a match over wrapped rows" do
+      t = term(4, 3)
+      t.write("abcdefgh")
+      t.search("cdef")
+      match = t.search_matches.first
+      {match.from, match.to}.should eq({ {2, 0}, {1, 1} })
+    end
+
+    it "stops reading at a break" do
+      t = term(10, 3)
+      5.times { t.write("foo\n") }
+      t.search("foo")
+      seen = 0
+      t.each_search_match do
+        seen += 1
+        break
+      end
+      seen.should eq 1
+    end
+  end
+
   describe "search" do
     it "finds matches from the bottom up and scrolls to them" do
       t = term(10, 2)
