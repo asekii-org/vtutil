@@ -1,3 +1,9 @@
+---
+title: App id
+description: Let a program name itself to the desktop.
+tags: [app-id, desktop, osc-176]
+---
+
 # App id
 
 A program names itself to the desktop, which matches the window to a `.desktop`

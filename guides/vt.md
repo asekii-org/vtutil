@@ -1,3 +1,9 @@
+---
+title: Escape sequences
+description: Turn the escape sequences of a program into terminal calls, and answer it.
+tags: [emulator, escape-sequences, xterm, kitty]
+---
+
 # Escape sequences
 
 `VTUtil::Emulator` reads the escape sequences of xterm, DEC and kitty and turns

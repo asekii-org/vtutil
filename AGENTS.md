@@ -42,6 +42,7 @@ dependencies:
   (a compiler bug). Reopen the `struct` after the `record` instead.
 - New protocol support: method, spec, a guide in `guides/protocols/` and its
   row in `guides/protocols.md`.
+- Every guide starts with front matter: `title`, `description` and `tags`.
 - The magic `tesserula-vt` of saved terminals stays: saves written before the
   split carry it.
 

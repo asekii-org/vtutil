@@ -1,3 +1,9 @@
+---
+title: Rectangles
+description: Fill, erase, copy and restyle a rectangle of cells.
+tags: [rectangles, editing]
+---
+
 # Rectangles
 
 These sequences fill, erase, copy and change the attributes of a rectangle of

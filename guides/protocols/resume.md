@@ -1,3 +1,9 @@
+---
+title: Program resume
+description: Report the command that starts a program again where it left off.
+tags: [resume, programs, osc-7577]
+---
+
 # Program resume
 
 Programs report the command that starts them again where they left off, so a

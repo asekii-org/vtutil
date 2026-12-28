@@ -1,3 +1,9 @@
+---
+title: Synchronized output
+description: Hold back changes and show them all in one frame.
+tags: [synchronized-output, frames]
+---
+
 # Synchronized output
 
 A terminal can hold back what it shows while a program changes the screen,

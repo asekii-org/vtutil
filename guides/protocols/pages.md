@@ -1,3 +1,9 @@
+---
+title: Pages and status line
+description: Use up to six pages of text and a status line under the screen.
+tags: [pages, status-line]
+---
+
 # Pages and status line
 
 A terminal can have up to six pages of text, and a status line under the

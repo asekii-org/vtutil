@@ -1,3 +1,9 @@
+---
+title: Contexts
+description: Mark which machine, user, container or program output comes from.
+tags: [contexts, systemd, osc-3008]
+---
+
 # Contexts
 
 A context tells where a part of the output comes from: another machine, user,

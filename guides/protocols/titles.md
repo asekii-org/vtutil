@@ -1,3 +1,9 @@
+---
+title: Titles
+description: Set the window and icon titles, and keep them on a stack.
+tags: [titles, window]
+---
+
 # Titles
 
 Programs set the window title and the icon title, and keep them on a stack

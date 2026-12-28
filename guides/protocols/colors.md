@@ -1,3 +1,9 @@
+---
+title: Colors
+description: Change the palette and the extra colors, such as foreground, background and cursor.
+tags: [colors, palette, osc-4]
+---
+
 # Colors
 
 Programs change the colors a terminal shows: the 256 palette colors and the

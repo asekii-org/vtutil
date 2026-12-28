@@ -1,3 +1,9 @@
+---
+title: User variables and badge
+description: Set named variables and a badge over the terminal, as in iTerm2.
+tags: [variables, badge, iterm2, osc-1337]
+---
+
 # User variables and badge
 
 iTerm2 lets programs set named variables and a badge over the terminal. The

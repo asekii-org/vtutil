@@ -1,3 +1,9 @@
+---
+title: Window and bell
+description: Ask the host to change its window, ring the bell or light the keyboard LEDs.
+tags: [window, bell, leds]
+---
+
 # Window and bell
 
 Programs ask the host to iconify, raise, resize or flash its window, to ring

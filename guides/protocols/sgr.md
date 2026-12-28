@@ -1,3 +1,9 @@
+---
+title: Pen (SGR)
+description: Set the colors and attributes of the text written next.
+tags: [sgr, pen, colors, attributes]
+---
+
 # Pen (SGR)
 
 SGR sets the colors and attributes of the text written next; here that is a

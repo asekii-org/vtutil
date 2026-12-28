@@ -1,3 +1,9 @@
+---
+title: Sized text
+description: Draw text larger than a cell, or smaller inside its cells.
+tags: [text, size, kitty, osc-66]
+---
+
 # Sized text
 
 Kitty's text sizing draws text larger than a cell, or a smaller font inside its

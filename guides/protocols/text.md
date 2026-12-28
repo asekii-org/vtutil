@@ -1,3 +1,9 @@
+---
+title: Text and C0 controls
+description: Write text at the cursor, and what the C0 controls do.
+tags: [text, control-characters]
+---
+
 # Text and C0 controls
 
 Printable text goes in at the cursor with the pen; the C0 controls move the

@@ -1,3 +1,9 @@
+---
+title: Erasing
+description: Blank part of a row or the screen, clear the history, and protect text from erases.
+tags: [erasing, history]
+---
+
 # Erasing
 
 These sequences blank part of the row or the screen, clear the history, and

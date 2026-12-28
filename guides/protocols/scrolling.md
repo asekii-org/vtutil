@@ -1,3 +1,9 @@
+---
+title: Scrolling and margins
+description: Set the margins and scroll the region between them.
+tags: [scroll, margins]
+---
+
 # Scrolling and margins
 
 The margins bound the scroll region: rows between the top and bottom margin,

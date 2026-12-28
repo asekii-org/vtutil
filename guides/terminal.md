@@ -1,3 +1,9 @@
+---
+title: The terminal
+description: Write, move, erase, read and search in a terminal through method calls.
+tags: [terminal, text, cursor, search, options]
+---
+
 # The terminal
 
 Positions count from 0, *x* before *y*. Negative rows reach into the history

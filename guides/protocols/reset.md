@@ -1,3 +1,9 @@
+---
+title: Reset
+description: Put a terminal back as it was made, or reset only its state.
+tags: [reset]
+---
+
 # Reset
 
 A reset puts a terminal back as it was made, either all of it or only its

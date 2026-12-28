@@ -1,3 +1,9 @@
+---
+title: Working directory
+description: Tell the terminal which directory the shell is in.
+tags: [directory, shell, osc-7]
+---
+
 # Working directory
 
 Shells tell the terminal the directory they are in. The call is a method of
