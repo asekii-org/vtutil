@@ -1,3 +1,9 @@
+---
+title: Notifications
+description: Show desktop notifications from a program.
+tags: [notifications, osc-9, osc-99, osc-777]
+---
+
 # Notifications
 
 Programs show desktop notifications. The call is a method of `Terminal`.

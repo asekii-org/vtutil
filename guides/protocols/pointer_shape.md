@@ -1,3 +1,9 @@
+---
+title: Pointer shape
+description: Change the shape of the mouse pointer over the terminal.
+tags: [pointer, mouse, osc-22]
+---
+
 # Pointer shape
 
 Programs change the shape of the mouse pointer over the terminal. The calls are

@@ -1,3 +1,9 @@
+---
+title: Shell integration
+description: Mark prompts, command lines and output, and how commands end.
+tags: [shell, marks, osc-133, osc-633]
+---
+
 # Shell integration
 
 Shells mark where prompts, command lines and output start, and how commands

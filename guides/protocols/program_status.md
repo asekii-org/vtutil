@@ -1,3 +1,9 @@
+---
+title: Program status
+description: Report whether a program works, waits or is done, with its progress.
+tags: [status, progress, osc-7501]
+---
+
 # Program status
 
 Programs report whether they work, wait for the user or are done, with a

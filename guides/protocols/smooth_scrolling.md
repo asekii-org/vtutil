@@ -1,3 +1,9 @@
+---
+title: Smooth scrolling
+description: Scroll a region by pixels.
+tags: [scroll, smooth-scrolling, osc-2254]
+---
+
 # Smooth scrolling
 
 A smooth region scrolls its cells by pixels. The program writes the lines that

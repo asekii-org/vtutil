@@ -1,3 +1,9 @@
+---
+title: Clipboard
+description: Copy and read text and other data through the clipboard.
+tags: [clipboard, osc-52, osc-5522]
+---
+
 # Clipboard
 
 Programs put text and other data on the clipboard and read it back. The calls

@@ -1,3 +1,9 @@
+---
+title: Multiple cursors
+description: Show more cells as cursors, for editors with several places to type.
+tags: [cursor, multiple-cursors, kitty]
+---
+
 # Multiple cursors
 
 kitty's multiple cursors show more cells as cursors, for editors with more than

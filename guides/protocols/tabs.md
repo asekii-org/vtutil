@@ -1,3 +1,9 @@
+---
+title: Tab stops
+description: Set and clear tab stops, and jump to them.
+tags: [tabs, cursor]
+---
+
 # Tab stops
 
 Tab stops are columns the cursor jumps to. The calls are methods of

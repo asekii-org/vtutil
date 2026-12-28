@@ -1,3 +1,9 @@
+---
+title: Character sets
+description: Designate and invoke character sets, such as DEC Special Graphics.
+tags: [charsets, dec-graphics]
+---
+
 # Character sets
 
 Four slots, G0 to G3, hold character sets; the slot invoked into GL maps the

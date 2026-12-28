@@ -1,3 +1,9 @@
+---
+title: Reports
+description: Find what the terminal answers when a program asks about its state.
+tags: [reports, queries]
+---
+
 # Reports
 
 A program asks the terminal about its state, and the terminal answers on the

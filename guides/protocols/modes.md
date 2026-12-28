@@ -1,3 +1,9 @@
+---
+title: Modes
+description: Switch, save and restore the modes that decide how text is written and shown.
+tags: [modes]
+---
+
 # Modes
 
 Modes switch how text is written and shown. The calls are methods of

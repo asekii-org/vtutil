@@ -1,3 +1,9 @@
+---
+title: Hyperlinks
+description: Make text clickable.
+tags: [hyperlinks, osc-8]
+---
+
 # Hyperlinks
 
 A hyperlink makes the text written while it is on clickable. The calls are

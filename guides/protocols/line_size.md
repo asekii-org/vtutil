@@ -1,3 +1,9 @@
+---
+title: Line size
+description: Show a row in double width or double height.
+tags: [line-size, double-width, double-height]
+---
+
 # Line size
 
 These sequences make the cursor's row double width, or one half of double

@@ -1,3 +1,9 @@
+---
+title: Images
+description: Place images sent as kitty graphics, sixel or iTerm2 files.
+tags: [images, kitty, sixel, iterm2]
+---
+
 # Images
 
 Kitty graphics, sixel and iTerm2's inline files all end in an `Image` placed on

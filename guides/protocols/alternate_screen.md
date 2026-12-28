@@ -1,3 +1,9 @@
+---
+title: Alternate screen
+description: Switch to a second screen without history, and back.
+tags: [screen, modes]
+---
+
 # Alternate screen
 
 Full-screen programs draw on a second screen. It has no history, and the main

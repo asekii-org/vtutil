@@ -1,3 +1,9 @@
+---
+title: Cursor
+description: Move the cursor, save it and set its shape.
+tags: [cursor, movement]
+---
+
 # Cursor
 
 These sequences move the cursor, save it and set its shape. The calls are

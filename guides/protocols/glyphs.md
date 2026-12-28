@@ -1,3 +1,9 @@
+---
+title: Glyphs
+description: Register vector glyphs for characters of your own.
+tags: [glyphs, vector-graphics]
+---
+
 # Glyphs
 
 The glyph protocol lets a program draw characters of its own: vector glyphs

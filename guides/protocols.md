@@ -1,3 +1,9 @@
+---
+title: Protocols
+description: Find the guide and the call for each escape sequence.
+tags: [protocols, escape-sequences, reference]
+---
+
 # Protocols
 
 Every feature of the escape sequences below is a method of `Terminal`, unless it

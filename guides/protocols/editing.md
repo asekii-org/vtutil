@@ -1,3 +1,9 @@
+---
+title: Inserting and deleting
+description: Insert and delete cells, rows and columns at the cursor.
+tags: [editing, insert, delete]
+---
+
 # Inserting and deleting
 
 These sequences insert or delete cells, rows and columns at the cursor and
